@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} - AI Job Portal{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="detail-head">
+    <h1>{{ job.title }}</h1>
+    <div class="company">{{ job.company }}</div>
+    <div class="meta" style="margin-top:10px;">
+      <span class="tag loc">📍 {{ job.location }}</span>
+      <span class="tag type">{{ job.get_job_type_display }}</span>
+      <span class="tag">⏳ {{ job.experience_required }} yrs exp</span>
+      <span class="tag" style="background:rgba(16,185,129,0.15);color:#6ee7b7;border-color:rgba(16,185,129,0.35)">{{ job.salary|default:"Negotiable" }}</span>
+    </div>
+  </div>
+
+  <div class="detail-body">
+    <div class="section-title">Job Description</div>
+    <p>{{ job.description|linebreaksbr }}</p>
+
+    <div class="section-title">Required Skills</div>
+    <div class="skills">
+      {% for s in job.skill_list %}<span class="skill-chip">{{ s }}</span>{% endfor %}
+    </div>
+
+    <div class="section-title">Posted</div>
+    <p style="color:var(--gray)">{{ job.posted_at|date:"F d, Y" }} by {{ job.recruiter.username }}</p>
+  </div>
+
+  {% if user.is_candidate %}
+    {% if already_applied %}
+      <div class="match-box" style="text-align:center;">
+        <p style="color:var(--success);font-weight:700;font-size:18px;">✅ You have already applied to this job.</p>
+        <a href="{% url 'my_applications' %}" class="btn btn-outline" style="margin-top:12px;">View My Applications</a>
+      </div>
+    {% elif match_score is not None %}
+      <div class="match-box">
+        <h4>🎯 AI Skill Match Analysis</h4>
+        <div class="score-ring" data-pct="{{ match_score|floatformat:0 }}">
+          <span>{{ match_score|floatformat:0 }}%</span>
+        </div>
+        <p style="text-align:center;color:var(--gray);font-size:14px;">Match score based on your resume skills vs. job requirements</p>
+
+        <div style="margin-top:18px;">
+          <span class="match-label" style="color:#6ee7b7;">✓ Matched Skills ({{ matched_skills|length }})</span>
+          <div class="matched-list">
+            {% for s in matched_skills %}<span class="chip">{{ s }}</span>{% empty %}<span style="color:var(--gray);font-size:13px;">None</span>{% endfor %}
+          </div>
+
+          <span class="match-label" style="color:#fca5a5;">✗ Missing Skills ({{ missing_skills|length }})</span>
+          <div class="missing-list">
+            {% for s in missing_skills %}<span class="chip">{{ s }}</span>{% empty %}<span style="color:var(--gray);font-size:13px;">None — perfect match!</span>{% endfor %}
+          </div>
+        </div>
+
+        <form method="post" action="{% url 'apply_job' job.pk %}" style="margin-top:22px;">
+          {% csrf_token %}
+          <div class="field">
+            <label>Cover Letter (optional)</label>
+            <textarea name="cover_letter" placeholder="Tell the recruiter why you're a great fit..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Apply Now →</button>
+        </form>
+      </div>
+    {% else %}
+      <div class="match-box" style="text-align:center;">
+        <p style="color:var(--warning);font-weight:700;">📄 You need to upload a resume before applying.</p>
+        <a href="{% url 'resume_create' %}" class="btn btn-primary" style="margin-top:12px;">Upload Resume</a>
+      </div>
+    {% endif %}
+  {% elif user.is_recruiter %}
+    <div class="match-box" style="text-align:center;">
+      <p style="color:var(--gray);">You are viewing this job as a recruiter.</p>
+      <a href="{% url 'job_applicants' job.pk %}" class="btn btn-primary" style="margin-top:12px;">View Applicants ({{ job.applications.count }})</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

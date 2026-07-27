@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Jobs - AI Job Portal{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>Browse Jobs</h1>
+    <p>Find roles that match your skills</p>
+  </div>
+
+  <form method="get" style="margin-bottom:24px;">
+    <div class="field" style="display:flex;gap:10px;">
+      <input type="text" name="q" value="{{ q }}" placeholder="Search by title, company, location, or skill...">
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  {% if jobs %}
+    <div class="grid">
+      {% for job in jobs %}
+        <div class="card reveal">
+          <h3>{{ job.title }}</h3>
+          <div class="company">{{ job.company }}</div>
+          <div class="meta">
+            <span class="tag loc">📍 {{ job.location }}</span>
+            <span class="tag type">{{ job.get_job_type_display }}</span>
+          </div>
+          <div class="desc">{{ job.description }}</div>
+          <div class="skills">
+            {% for s in job.skill_list %}<span class="skill-chip">{{ s }}</span>{% endfor %}
+          </div>
+          <div class="footer">
+            <span class="salary">{{ job.salary|default:"Salary negotiable" }}</span>
+            <a href="{% url 'job_detail' job.pk %}" class="btn btn-primary btn-sm">View & Apply →</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="big">🔎</div>
+      <p>No jobs found. Try a different search.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

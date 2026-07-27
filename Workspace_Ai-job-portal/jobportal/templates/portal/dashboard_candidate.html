@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Candidate Dashboard{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>Welcome, {{ user.username }} 👋</h1>
+    <p>Candidate dashboard · Find your next opportunity</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card c1"><div class="ic">📄</div><div class="val">{{ resumes|length }}</div><div class="lbl">Resumes</div></div>
+    <div class="stat-card c2"><div class="ic">📨</div><div class="val">{{ apps|length }}</div><div class="lbl">Applications</div></div>
+    <div class="stat-card c3"><div class="ic">💼</div><div class="val">{{ available_jobs_count }}</div><div class="lbl">Available Jobs</div></div>
+    <div class="stat-card c4"><div class="ic">🎯</div><div class="val">{{ match_avg|floatformat:0 }}%</div><div class="lbl">Avg Match Score</div></div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+    <h2 style="font-size:22px;">Quick Actions</h2>
+    <div style="display:flex;gap:10px;">
+      <a href="{% url 'job_list' %}" class="btn btn-primary">Browse Jobs</a>
+      <a href="{% url 'resume_create' %}" class="btn btn-outline">+ Upload Resume</a>
+    </div>
+  </div>
+
+  {% if not resumes %}
+    <div class="empty">
+      <div class="big">📝</div>
+      <p>Upload a resume and list your skills to unlock AI-powered job matching.</p>
+      <a href="{% url 'resume_create' %}" class="btn btn-primary" style="margin-top:16px;">Upload Resume Now</a>
+    </div>
+  {% endif %}
+
+  {% if apps %}
+    <h2 style="font-size:22px;margin-top:40px;margin-bottom:16px;">Your Applications</h2>
+    <div class="grid">
+      {% for app in apps %}
+        <div class="card reveal">
+          <h3>{{ app.job.title }}</h3>
+          <div class="company">{{ app.job.company }}</div>
+          <div class="meta">
+            <span class="tag loc">📍 {{ app.job.location }}</span>
+            <span class="badge-status badge-{{ app.status }}">{{ app.status }}</span>
+          </div>
+          <div class="match-box" style="padding:14px;">
+            <span class="match-label">AI Match Score</span>
+            <div class="match-bar"><div data-w="{{ app.match_score|floatformat:0 }}"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--gray);">
+              <span>{{ app.match_score }}% match</span>
+              <span>{{ app.applied_at|date:"M d, Y" }}</span>
+            </div>
+          </div>
+          <div class="footer">
+            <a href="{% url 'job_detail' app.job.pk %}" class="btn btn-outline btn-sm">View Job</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% if resumes %}
+      <div class="empty">
+        <div class="big">🔍</div>
+        <p>You haven't applied to any jobs yet.</p>
+        <a href="{% url 'job_list' %}" class="btn btn-primary" style="margin-top:16px;">Browse Jobs</a>
+      </div>
+    {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

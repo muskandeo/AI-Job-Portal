@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ form_action }} Job - AI Job Portal{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>{{ form_action }} Job</h1>
+    <p>Fill in the details below</p>
+  </div>
+
+  <div class="form-card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field">
+          <label>Job Title *</label>
+          <input type="text" name="title" value="{{ job.title|default:'' }}" required>
+        </div>
+        <div class="field">
+          <label>Company *</label>
+          <input type="text" name="company" value="{{ job.company|default:user.company }}" required>
+        </div>
+        <div class="field">
+          <label>Location *</label>
+          <input type="text" name="location" value="{{ job.location|default:'' }}" required>
+        </div>
+        <div class="field">
+          <label>Job Type</label>
+          <select name="job_type">
+            <option value="full_time" {% if job.job_type == 'full_time' %}selected{% endif %}>Full Time</option>
+            <option value="part_time" {% if job.job_type == 'part_time' %}selected{% endif %}>Part Time</option>
+            <option value="contract" {% if job.job_type == 'contract' %}selected{% endif %}>Contract</option>
+            <option value="internship" {% if job.job_type == 'internship' %}selected{% endif %}>Internship</option>
+            <option value="remote" {% if job.job_type == 'remote' %}selected{% endif %}>Remote</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Salary</label>
+          <input type="text" name="salary" value="{{ job.salary|default:'' }}" placeholder="e.g. $80,000 - $100,000">
+        </div>
+        <div class="field">
+          <label>Experience Required (years)</label>
+          <input type="number" name="experience_required" value="{{ job.experience_required|default:'0' }}" min="0">
+        </div>
+        <div class="field full">
+          <label>Required Skills * <span style="color:var(--gray);font-weight:400">(comma-separated, e.g. Python, Django, SQL)</span></label>
+          <input type="text" name="required_skills" value="{{ job.required_skills|default:'' }}" required placeholder="Python, Django, SQL, JavaScript">
+        </div>
+        <div class="field full">
+          <label>Job Description *</label>
+          <textarea name="description" required style="min-height:140px;">{{ job.description|default:'' }}</textarea>
+        </div>
+        {% if form_action == 'Edit' %}
+        <div class="field full">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" name="is_active" {% if job.is_active %}checked{% endif %} style="width:auto;">
+            Job is active (visible to candidates)
+          </label>
+        </div>
+        {% endif %}
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ form_action }} Job</button>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

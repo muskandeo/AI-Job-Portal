@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Delete Job?{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="form-card" style="max-width:480px;text-align:center;">
+    <div style="font-size:50px;margin-bottom:14px;">🗑️</div>
+    <h2 style="margin-bottom:10px;">Delete this job?</h2>
+    <p style="color:var(--gray);margin-bottom:20px;">"{{ job.title }}" at {{ job.company }} and all its applications will be permanently removed.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-actions" style="justify-content:center;">
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="{% url 'job_detail' job.pk %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

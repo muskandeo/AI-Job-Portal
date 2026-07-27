@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ form_action }} Resume{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>{{ form_action }} Resume</h1>
+    <p>List your skills — they drive the AI matching engine</p>
+  </div>
+
+  <div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="form-grid">
+        <div class="field full">
+          <label>Skills * <span style="color:var(--gray);font-weight:400">(comma-separated, e.g. Python, Django, SQL, JavaScript)</span></label>
+          <input type="text" name="skills" value="{{ resume.skills|default:'' }}" required placeholder="Python, Django, SQL, React, JavaScript">
+        </div>
+        <div class="field">
+          <label>Experience (years)</label>
+          <input type="number" name="experience_years" value="{{ resume.experience_years|default:'0' }}" min="0">
+        </div>
+        <div class="field">
+          <label>Education</label>
+          <input type="text" name="education" value="{{ resume.education|default:'' }}" placeholder="e.g. B.Tech in Computer Science">
+        </div>
+        <div class="field full">
+          <label>Upload Resume File (PDF/DOC) <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+          <input type="file" name="file" accept=".pdf,.doc,.docx,.txt">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">{{ form_action }} Resume</button>
+        <a href="{% url 'resume_list' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

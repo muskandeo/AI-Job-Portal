@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}AI Job Portal - Smart Hiring with AI Skill Matching{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-content">
+    <span class="badge">⚡ Powered by AI Skill Matching</span>
+    <h1>Find Your <span class="grad">Dream Job</span><br>or Hire Top Talent</h1>
+    <p id="typed" data-words='["Match your skills with the right jobs.","Post jobs and let AI rank candidates.","Smart hiring, simplified."]'></p>
+    <div class="cta-group">
+      <a href="{% url 'register' %}" class="btn btn-primary">Get Started Free →</a>
+      <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num" data-count="{{ job_count }}">0</div>
+        <div class="label">Active Jobs</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-count="{{ candidate_count }}">0</div>
+        <div class="label">Candidates</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-count="{{ recruiter_count }}">0</div>
+        <div class="label">Recruiters</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card reveal">
+    <div class="icon">🎯</div>
+    <h3>AI Skill Matching</h3>
+    <p>Our matching engine compares candidate skills with job requirements and computes a match percentage instantly.</p>
+  </div>
+  <div class="feature-card reveal">
+    <div class="icon">📋</div>
+    <h3>Easy Job Posting</h3>
+    <p>Recruiters can post jobs in seconds with required skills, location, salary and job type — all organized in one dashboard.</p>
+  </div>
+  <div class="feature-card reveal">
+    <div class="icon">📄</div>
+    <h3>Resume Uploads</h3>
+    <p>Candidates upload resumes and list skills. The system uses them to power smart, ranked job matching.</p>
+  </div>
+  <div class="feature-card reveal">
+    <div class="icon">👥</div>
+    <h3>Role-Based Dashboards</h3>
+    <p>Dedicated dashboards for recruiters and candidates with tailored stats, actions and workflows.</p>
+  </div>
+  <div class="feature-card reveal">
+    <div class="icon">🔐</div>
+    <h3>Secure Auth</h3>
+    <p>Robust user authentication built on Django's auth system with role selection at registration.</p>
+  </div>
+  <div class="feature-card reveal">
+    <div class="icon">📊</div>
+    <h3>Ranked Applicants</h3>
+    <p>Recruiters see applicants automatically ranked by AI match score, making shortlisting effortless.</p>
+  </div>
+</section>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

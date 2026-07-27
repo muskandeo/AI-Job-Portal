@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Applications{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>My Applications</h1>
+    <p>Track the jobs you've applied to</p>
+  </div>
+
+  {% if apps %}
+    <div class="grid">
+      {% for app in apps %}
+        <div class="card reveal">
+          <h3>{{ app.job.title }}</h3>
+          <div class="company">{{ app.job.company }}</div>
+          <div class="meta">
+            <span class="tag loc">📍 {{ app.job.location }}</span>
+            <span class="badge-status badge-{{ app.status }}">{{ app.status }}</span>
+          </div>
+          <div class="match-box" style="padding:14px;">
+            <span class="match-label">AI Match Score</span>
+            <div class="match-bar"><div data-w="{{ app.match_score|floatformat:0 }}"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--gray);">
+              <span>{{ app.match_score }}% match</span>
+              <span>{{ app.applied_at|date:"M d, Y" }}</span>
+            </div>
+            {% if app.matched_skill_list %}
+              <div style="margin-top:10px;">
+                <span style="font-size:12px;color:#6ee7b7;">Matched:</span>
+                {% for s in app.matched_skill_list %}<span class="chip" style="background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35)">{{ s }}</span>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="footer">
+            <a href="{% url 'job_detail' app.job.pk %}" class="btn btn-outline btn-sm">View Job</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="big">📨</div>
+      <p>You haven't applied to any jobs yet.</p>
+      <a href="{% url 'job_list' %}" class="btn btn-primary" style="margin-top:16px;">Browse Jobs</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

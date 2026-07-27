@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Login - AI Job Portal{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Welcome Back</h2>
+    <p class="sub">Login to your account</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label>Username</label>
+        <input type="text" name="username" required autofocus>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Login</button>
+    </form>
+    <p class="switch">New here? <a href="{% url 'register' %}">Create an account</a></p>
+    <p class="switch" style="margin-top:6px;color:var(--gray);font-size:12px;">
+      Demo recruiter: <b>recruiter1 / demo1234</b> &nbsp;|&nbsp; Demo candidate: <b>candidate1 / demo1234</b>
+    </p>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  // Tiny auto-fill helper for demo
+  document.addEventListener('DOMContentLoaded', function(){
+    var u = document.querySelector('input[name=username]');
+    var p = document.querySelector('input[name=password]');
+    var hint = document.createElement('div');
+    hint.style.cssText='text-align:center;margin-top:12px;font-size:12px;color:var(--gray)';
+  });
+</script>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

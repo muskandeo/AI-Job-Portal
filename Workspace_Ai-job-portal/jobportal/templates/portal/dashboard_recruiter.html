@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Recruiter Dashboard{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>Welcome, {{ user.username }} 👋</h1>
+    <p>Recruiter dashboard · {{ user.company|default:"Your company" }}</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card c1"><div class="ic">📋</div><div class="val">{{ jobs|length }}</div><div class="lbl">Jobs Posted</div></div>
+    <div class="stat-card c2"><div class="ic">📨</div><div class="val">{{ total_apps }}</div><div class="lbl">Total Applications</div></div>
+    <div class="stat-card c3"><div class="ic">⏳</div><div class="val">{{ pending }}</div><div class="lbl">Pending</div></div>
+    <div class="stat-card c4"><div class="ic">✅</div><div class="val">{{ accepted }}</div><div class="lbl">Accepted</div></div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+    <h2 style="font-size:22px;">Your Job Posts</h2>
+    <a href="{% url 'job_create' %}" class="btn btn-primary">+ Post New Job</a>
+  </div>
+
+  {% if jobs %}
+    <div class="grid">
+      {% for job in jobs %}
+        <div class="card reveal">
+          <h3>{{ job.title }}</h3>
+          <div class="company">{{ job.company }}</div>
+          <div class="meta">
+            <span class="tag loc">📍 {{ job.location }}</span>
+            <span class="tag type">{{ job.get_job_type_display }}</span>
+            {% if job.is_active %}<span class="tag" style="background:rgba(16,185,129,0.15);color:#6ee7b7;border-color:rgba(16,185,129,0.35)">Active</span>
+            {% else %}<span class="tag" style="background:rgba(239,68,68,0.15);color:#fca5a5;border-color:rgba(239,68,68,0.35)">Closed</span>{% endif %}
+          </div>
+          <div class="skills">
+            {% for s in job.skill_list %}<span class="skill-chip">{{ s }}</span>{% endfor %}
+          </div>
+          <div class="footer">
+            <span style="color:var(--gray);font-size:13px;">{{ job.applications.count }} applicants</span>
+            <div style="display:flex;gap:8px;">
+              <a href="{% url 'job_applicants' job.pk %}" class="btn btn-outline btn-sm">View Applicants</a>
+              <a href="{% url 'job_edit' job.pk %}" class="btn btn-outline btn-sm">Edit</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="big">📭</div>
+      <p>You haven't posted any jobs yet.</p>
+      <a href="{% url 'job_create' %}" class="btn btn-primary" style="margin-top:16px;">Post Your First Job</a>
+    </div>
+  {% endif %}
+
+  {% if recent_apps %}
+    <h2 style="font-size:22px;margin-top:40px;margin-bottom:16px;">Recent Applications</h2>
+    {% for app in recent_apps %}
+      <div class="applicant-row">
+        <div class="who"><b>{{ app.candidate.username }}</b><span>applied to {{ app.job.title }}</span></div>
+        <div>Match: <b style="color:var(--accent)">{{ app.match_score }}%</b></div>
+        <div><span class="badge-status badge-{{ app.status }}">{{ app.status }}</span></div>
+        <a href="{% url 'job_applicants' app.job.pk %}" class="btn btn-outline btn-sm">Review</a>
+      </div>
+    {% endfor %}
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

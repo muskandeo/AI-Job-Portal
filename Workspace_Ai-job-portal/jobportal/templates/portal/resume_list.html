@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}My Resumes{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
+    <div>
+      <h1>My Resumes</h1>
+      <p>Your skills power the AI job matching</p>
+    </div>
+    <a href="{% url 'resume_create' %}" class="btn btn-primary">+ Upload Resume</a>
+  </div>
+
+  {% if resumes %}
+    <div class="grid">
+      {% for r in resumes %}
+        <div class="card reveal">
+          <h3>Resume #{{ r.pk }}</h3>
+          <div class="company">{{ r.education|default:"Education not set" }}</div>
+          <div class="meta">
+            <span class="tag type">{{ r.experience_years }} yrs experience</span>
+            <span class="tag loc">{{ r.uploaded_at|date:"M d, Y" }}</span>
+          </div>
+          <div class="section-title" style="margin:14px 0 6px;">Skills</div>
+          <div class="skills">
+            {% for s in r.skill_list %}<span class="skill-chip">{{ s }}</span>{% endfor %}
+          </div>
+          {% if r.file %}
+            <p style="margin-top:12px;font-size:13px;color:var(--gray);">📎 <a href="{{ r.file.url }}" target="_blank">View uploaded file</a></p>
+          {% endif %}
+          <div class="footer">
+            <a href="{% url 'resume_edit' r.pk %}" class="btn btn-outline btn-sm">Edit</a>
+            <a href="{% url 'resume_delete' r.pk %}" class="btn btn-danger btn-sm">Delete</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty">
+      <div class="big">📄</div>
+      <p>No resumes yet. Upload one to start matching with jobs.</p>
+      <a href="{% url 'resume_create' %}" class="btn btn-primary" style="margin-top:16px;">Upload Resume</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>

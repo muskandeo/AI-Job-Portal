@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Applicants for {{ job.title }}{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="page-head">
+    <h1>Applicants for {{ job.title }}</h1>
+    <p>{{ job.company }} · ranked by AI match score</p>
+  </div>
+
+  {% if apps %}
+    {% for app in apps %}
+      <div class="applicant-row">
+        <div class="who">
+          <b>{{ app.candidate.username }}</b>
+          <span>
+            {% if app.resume %}{{ app.resume.experience_years }} yrs exp · {{ app.resume.education|default:"—" }}{% endif %}
+            {% if app.resume and app.resume.file %} · <a href="{{ app.resume.file.url }}" target="_blank">📎 resume</a>{% endif %}
+          </span>
+        </div>
+        <div>
+          <span class="match-label" style="font-size:12px;">Match Score</span>
+          <div class="match-bar" style="margin-top:4px;"><div data-w="{{ app.match_score|floatformat:0 }}"></div></div>
+          <span style="font-size:12px;color:var(--accent);">{{ app.match_score }}%</span>
+        </div>
+        <div>
+          <span class="badge-status badge-{{ app.status }}">{{ app.status }}</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <a href="{% url 'update_status' app.pk 'reviewing' %}" class="btn btn-outline btn-sm">Review</a>
+          <a href="{% url 'update_status' app.pk 'accepted' %}" class="btn btn-success btn-sm">Accept</a>
+          <a href="{% url 'update_status' app.pk 'rejected' %}" class="btn btn-danger btn-sm">Reject</a>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">
+      <div class="big">👥</div>
+      <p>No applicants yet for this job.</p>
+      <a href="{% url 'dashboard' %}" class="btn btn-outline" style="margin-top:16px;">Back to Dashboard</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
